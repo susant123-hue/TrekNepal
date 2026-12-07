@@ -1,0 +1,72 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | TrekNepal{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card shadow p-4 mb-4">
+        <h2 class="fw-bold">My Profile</h2>
+
+        <hr>
+
+        <p>
+            <strong>Username:</strong>
+            {{ user.username }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ user.email }}
+        </p>
+
+        <p>
+            <strong>Date Joined:</strong>
+            {{ user.date_joined|date:"F d, Y" }}
+        </p>
+
+        <a href="{% url 'edit_profile' %}"
+   class="btn btn-success">
+    Edit Profile
+</a>
+    </div>
+
+    <h3 class="fw-bold mb-3">My Trek Reviews</h3>
+
+    {% for review in reviews %}
+
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+
+                <h5>{{ review.trek.name }}</h5>
+
+                <p class="text-warning">
+                    Rating: {{ review.rating }}/5
+                </p>
+
+                <p>{{ review.comment }}</p>
+
+                <small class="text-muted">
+                    {{ review.created_at|date:"F d, Y" }}
+                </small>
+
+                <br>
+
+                <a href="{% url 'trek_detail' review.trek.slug %}">
+                    View Trek
+                </a>
+
+            </div>
+        </div>
+
+    {% empty %}
+
+        <p>You haven't submitted any trek reviews yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

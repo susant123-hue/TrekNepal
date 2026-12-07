@@ -1,0 +1,38 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile | TrekNepal{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow p-4">
+
+            <h2 class="fw-bold mb-4">Edit My Profile</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="btn btn-success">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'profile' %}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

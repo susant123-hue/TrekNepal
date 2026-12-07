@@ -1,0 +1,69 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Travel Blog | TrekNepal{% endblock %}
+
+{% block meta_description %}
+Read Nepal trekking stories, travel tips and adventures on TrekNepal.
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">TrekNepal Travel Blog</h1>
+        <p class="lead text-muted">
+            Explore trekking stories, travel tips and adventures in Nepal.
+        </p>
+    </div>
+
+    <!-- Search -->
+    <form id="blog-filter-form" class="row justify-content-center mb-4">
+        <div class="col-md-8 col-lg-6">
+            <div class="input-group">
+                <input type="text" id="blog-search"
+                       class="form-control"
+                       placeholder="Search trekking stories...">
+
+                <button class="btn btn-success" type="submit">
+                    Search
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Categories -->
+    <div id="blog-categories" class="text-center mb-5">
+        <button class="btn btn-success me-2 mb-2" data-category="">
+            All Posts
+        </button>
+    </div>
+
+    <!-- Loading -->
+    <div id="blog-loading" class="text-center py-4">
+        <div class="spinner-border text-success"></div>
+        <p class="text-muted mt-2">Loading travel stories...</p>
+    </div>
+
+    <!-- Error -->
+    <div id="blog-error" class="alert alert-danger d-none"></div>
+
+    <!-- Posts -->
+    <div id="blog-results" class="row g-4"></div>
+
+    <!-- Pagination -->
+    <nav class="mt-5" aria-label="Blog pagination">
+        <ul id="blog-pagination"
+            class="pagination justify-content-center">
+        </ul>
+    </nav>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/blog.js' %}"></script>
+{% endblock %}

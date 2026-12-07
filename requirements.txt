@@ -1,0 +1,15 @@
+
+Django>=5.2,<6.0
+djangorestframework
+djangorestframework-simplejwt
+django-filter
+django-cors-headers
+dj-database-url
+psycopg[binary]
+whitenoise
+gunicorn
+cloudinary
+django-cloudinary-storage
+Pillow
+python-dotenv
+

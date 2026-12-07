@@ -1,0 +1,61 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} | TrekNepal{% endblock %}
+
+{% block meta_description %}
+Read {{ post.title }} on TrekNepal.
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <a href="{% url 'blog_list' %}" class="btn btn-outline-success mb-4">
+        &larr; Back to Blog
+    </a>
+
+    <!-- Article loaded from API -->
+    <article class="card shadow-sm border-0"
+             id="blog-api-article"
+             data-slug="{{ post.slug }}">
+
+        <div class="card-body text-center py-5">
+            <div class="spinner-border text-success"></div>
+            <p class="text-muted mt-2">Loading blog article...</p>
+        </div>
+
+    </article>
+
+    <!-- Comments -->
+    <div class="mt-5">
+
+        <h3 class="fw-bold mb-4">Comments</h3>
+
+        <div id="blog-api-comments">
+            <p class="text-muted">Loading comments...</p>
+        </div>
+
+    </div>
+
+    <hr class="my-4">
+
+    <!-- Existing Django comment form preserved -->
+    <h4 class="fw-bold mb-3">Leave a Comment</h4>
+
+   <hr class="my-4">
+
+<h4 class="fw-bold mb-3">Leave a Comment</h4>
+
+<div id="jwt-comment-form-container">
+    <p class="text-muted">Checking login status...</p>
+</div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/blog_detail.js' %}"></script>
+<script src="{% static 'js/blog_comment.js' %}"></script>
+{% endblock %}

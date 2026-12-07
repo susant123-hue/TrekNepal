@@ -1,0 +1,32 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | TrekNepal{% endblock %}
+
+{% block content %}
+
+<h1 class="text-center text-success">
+    Welcome to TrekNepal!
+</h1>
+
+<p class="text-center">
+    Explore the beautiful trekking destinations of Nepal.
+</p>
+
+<h2>Popular Trekking Destinations</h2>
+
+<div class="row">
+    {% for trek in treks %}
+        <div class="col-md-4 mb-3">
+            <div class="card p-3">
+                <h4>{{ trek.name }}</h4>
+                <p>{{ trek.region }}</p>
+                <p>{{ trek.duration_days }} days</p>
+            </div>
+        </div>
+    {% empty %}
+        <p>No treks available.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,147 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | TrekNepal{% endblock %}
+
+{% block meta_description %}
+Explore Nepal trekking destinations, read travel stories and discover the Himalayas with TrekNepal.
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section text-center text-white p-5 rounded mb-5"
+style="background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600') center/cover no-repeat;">
+
+    <div class="py-5">
+        <h1 class="display-4 fw-bold">Explore the Beauty of Nepal</h1>
+
+        <p class="lead mt-3">
+            Discover amazing trekking destinations in the Himalayas.
+        </p>
+
+        <a href="{% url 'trek_list' %}" class="btn btn-success btn-lg mt-3">
+            Explore Treks
+        </a>
+    </div>
+</section>
+
+<!-- Welcome Section -->
+<section class="text-center mb-5">
+    <h2 class="fw-bold">Welcome to TrekNepal</h2>
+
+    <p class="text-muted">
+        Find your next adventure, explore beautiful destinations,
+        and experience the Himalayas with TrekNepal.
+    </p>
+</section>
+
+<!-- Popular Treks -->
+<section class="mb-5">
+
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Popular Trekking Destinations</h2>
+        <p class="text-muted">
+            Discover our top-rated trekking routes in Nepal.
+        </p>
+    </div>
+
+    <div id="home-treks" class="row g-4">
+        <div class="col-12 text-center">
+            <div class="spinner-border text-success" role="status"></div>
+            <p class="text-muted mt-2">Loading trekking destinations...</p>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'trek_list' %}" class="btn btn-outline-success">
+            View All Treks
+        </a>
+    </div>
+
+</section>
+
+<!-- Why Choose TrekNepal -->
+<section class="bg-light rounded p-5 mb-5">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Why Choose TrekNepal?</h2>
+
+        <p class="text-muted">
+            Everything you need to plan your next Himalayan adventure.
+        </p>
+    </div>
+
+    <div class="row text-center g-4">
+
+        <div class="col-md-4">
+            <h1>🏔️</h1>
+            <h5 class="fw-bold">Amazing Destinations</h5>
+            <p class="text-muted">
+                Discover beautiful mountains and trekking routes across Nepal.
+            </p>
+        </div>
+
+        <div class="col-md-4">
+            <h1>⭐</h1>
+            <h5 class="fw-bold">Real Reviews</h5>
+            <p class="text-muted">
+                Read reviews and ratings from other trekking enthusiasts.
+            </p>
+        </div>
+
+        <div class="col-md-4">
+            <h1>📖</h1>
+            <h5 class="fw-bold">Travel Stories</h5>
+            <p class="text-muted">
+                Read travel blogs, trekking experiences and helpful tips.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Latest Blog Posts -->
+<section class="mb-5">
+
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Latest Travel Stories</h2>
+        <p class="text-muted">
+            Read the latest trekking experiences and travel guides.
+        </p>
+    </div>
+
+    <div id="home-posts" class="row g-4">
+        <div class="col-12 text-center">
+            <div class="spinner-border text-success" role="status"></div>
+            <p class="text-muted mt-2">Loading travel stories...</p>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'blog_list' %}" class="btn btn-outline-success">
+            View All Blog Posts
+        </a>
+    </div>
+
+</section>
+
+<!-- Call to Action -->
+<section class="text-center py-5 mb-4">
+    <h2 class="fw-bold">Ready for Your Next Adventure?</h2>
+
+    <p class="text-muted">
+        Explore Nepal and discover the beauty of the Himalayas.
+    </p>
+
+    <a href="{% url 'trek_list' %}" class="btn btn-success btn-lg">
+        Start Exploring
+    </a>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}"></script>
+{% endblock %}

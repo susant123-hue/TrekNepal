@@ -1,0 +1,106 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ trek.name }} | TrekNepal{% endblock %}
+
+{% block meta_description %}
+Explore {{ trek.name }}, including trekking information, ratings and reviews.
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Back Button -->
+    <a href="{% url 'trek_list' %}" class="btn btn-outline-success mb-4">
+        &larr; Back to Treks
+    </a>
+
+    <!-- Trek Information Loaded from API -->
+    <div class="card shadow border-0"
+         id="trek-api-content"
+         data-slug="{{ trek.slug }}">
+
+        <div class="card-body text-center py-5">
+            <div class="spinner-border text-success"></div>
+            <p class="text-muted mt-2">
+                Loading trek information...
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Trek Reviews -->
+    <section class="mt-5">
+
+        <h2 class="fw-bold mb-3">Trek Reviews</h2>
+
+        <!-- Average Rating -->
+        <div class="card bg-light border-0 mb-4">
+            <div class="card-body">
+
+                <h3 class="text-warning mb-1" id="average-rating">
+                    Loading...
+                </h3>
+
+                <p class="text-muted mb-0" id="review-count">
+                    Loading reviews...
+                </p>
+
+            </div>
+        </div>
+
+        <!-- Reviews Loaded from API -->
+        <div id="trek-api-reviews" class="mb-5">
+            <p class="text-muted">Loading reviews...</p>
+        </div>
+
+        <!-- JWT Review Form -->
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body p-4">
+
+                <h4 class="fw-bold mb-3">Write Your Review</h4>
+
+                <div id="jwt-review-form-container">
+                    <p class="text-muted">
+                        Checking login status...
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="{% static 'js/trek_detail.js' %}"></script>
+<script src="{% static 'js/review.js' %}"></script>
+
+{% endblock %}
+
+Step 1: Log in
+Open:
+
+http://127.0.0.1:8000/login/
+
+Log in using your Django username and password.
+Step 2: Open the blog post
+http://127.0.0.1:8000/blog/my-first-trekking-experience/
+Step 3: Submit a comment
+Enter:
+This is a very helpful trekking guide. Thank you!
+
+
+Click Submit Comment.
+Step 4: Expected result
+You should see:
+
+Comment submitted successfully. It will appear after admin approval.

@@ -1,0 +1,47 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.navbar-brand {
+    font-size: 24px;
+}
+
+.hero-section {
+    background: linear-gradient(
+        135deg,
+        #14532d,
+        #16a34a
+    );
+    padding: 80px 20px !important;
+}
+
+.trek-image {
+    height: 230px;
+    object-fit: cover;
+}
+
+.trek-placeholder {
+    height: 230px;
+    background: linear-gradient(135deg, #14532d, #86a789);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.card {
+    border: none;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+footer {
+    color: #555;
+}
